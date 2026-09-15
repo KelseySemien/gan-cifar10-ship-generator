@@ -1,0 +1,58 @@
+========================================================================
+GAN TRAINING SUMMARY - CIFAR-10 SHIP IMAGE GENERATION
+========================================================================
+
+Model Architecture
+------------------------------------------------------------------------
+The model implements a Deep Convolutional Generative Adversarial Network
+(DCGAN) in PyTorch. It was trained on 5,000 ship images (class 8) from the
+CIFAR-10 dataset. The Generator maps a 100-dimensional latent noise
+vector through a dense layer and two upsampling convolutional blocks to
+produce 32x32x3 images, using batch normalization and tanh activation.
+The Discriminator is a four-layer convolutional classifier with strided
+convolutions, leaky ReLU activations, dropout regularization, and a
+sigmoid output that predicts whether an image is real or generated. The
+two networks were trained adversarially for 500 epochs using separate
+Adam optimizers (Discriminator learning rate = 0.0001; Generator
+learning rate = 0.0002), one-sided label smoothing (real labels = 0.9),
+and Gaussian instance noise (sigma = 0.05) added to discriminator
+inputs to stabilize training.
+
+Training Progression and Visual Results
+------------------------------------------------------------------------
+The generator showed clear and progressive improvement across the
+training run. At epoch 0, the generator produced only unstructured
+random noise. By epoch 50, the first indications of spatial structure
+(horizon lines and sky/water separation) became visible. Epoch 100
+represented a breakthrough. Generated images displayed recognizable
+ship silhouettes with distinct hulls, masts, and marine backgrounds.
+Refinement continued through epochs 150-250, with increasingly sharp
+hulls and more diverse color palettes (blue skies, orange sunsets,
+green water). The final epoch (499) produced the strongest outputs,
+with the majority of the 16 sampled images clearly recognizable as
+ships. Some mode collapse and blurring remained visible in
+individual cells.
+
+Network Performance and Adversarial Dynamics
+------------------------------------------------------------------------
+The training log and loss curve reveals a healthy but imperfect
+adversarial dynamic. During the first 250 epochs, the discriminator
+accuracy oscillated between 60% and 75% and both losses remained in
+the 0.6 to 1.2 range. This indicates a  balanced competition between the two
+networks. After epoch 250, the discriminator began to dominate:
+D accuracy climbed to 93.8% by epoch 450, and D loss fell below 0.4,
+while generator loss became highly volatile with spikes above 2.5. This
+pattern is consistent with the well-documented discriminator-dominance
+failure mode, in which an overly confident discriminator provides
+increasingly noisy gradients to the generator, preventing smooth
+convergence. The generator had already captured the essential low-
+frequency structure of ships early in training, so the late-stage
+instability primarily affected fine detail refinement rather than
+overall image quality. Potential improvements include reducing
+discriminator training frequency, lowering its learning rate further,
+or adopting Wasserstein GAN with gradient penalty (WGAN-GP) for
+smoother adversarial dynamics. Overall, the model successfully learned
+to generate recognizable ship images from random noise within 500
+epochs, satisfying the core objective of the portfolio assignment.
+
+========================================================================
