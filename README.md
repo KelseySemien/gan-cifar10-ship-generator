@@ -8,9 +8,9 @@ This project trains a GAN on the ship class (class 8) of the CIFAR-10 dataset. T
 
 ## Results
 
-| Epoch 0 (Untrained) | Epoch 500 (Trained) |
+| Epoch 0 (Untrained) | Epoch 499 (final of 500) |
 |---|---|
-| ![Epoch 0](gan_output/epoch_0.png) | ![Epoch 500 (final)](gan_output/epoch_final.png) |
+| ![Epoch 0](gan_output/epoch_0.png) | ![Epoch 499 (final)](gan_output/epoch_final.png) |
 
 By epoch 100, the generator produces recognizable ship silhouettes with distinct hulls, masts, and marine backgrounds. The final epoch (saved as `epoch_final.png`) shows refined outputs with diverse color palettes.
 
